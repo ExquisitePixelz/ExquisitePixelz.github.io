@@ -21,6 +21,7 @@ title: My New Project
 description: One sentence. Used by Google and for link previews on LinkedIn.
 order: 2                # position on the home page (lower = higher up)
 featured: false         # true = shown on its own row at the top
+hidden: false           # true = not published yet (no page, not on the home page)
 thumbnail: /Assets/webp/mynewproject.webp
 links:                  # optional buttons
   - label: Play on itch.io

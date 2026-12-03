@@ -20,7 +20,7 @@ gallery:
 
 **The objective** As an interaction designer, I want to explore whether using Mixed Reality (MR) instead of Virtual Reality (VR) in games can provide participants aged 20 to 30 with an interest in technology a greater sense of Self-Presence.
 
-**Method** In this experiment, participants experienced a scenario designed to test their awareness during a mixed reality experience. The interaction took place between the participants (n = 20) and a virtual world integrated into their real environment. The participants were divided into two groups: Mixed Reality (MR) and Virtual Reality (VR). Emotions and reactions were recorded through video footage during the experiments. Expected actions were also tallied as part of the success criteria, and participants completed questionnaires.
+**Method** In this experiment, participants experienced a scenario designed to test their awareness during a mixed reality experience. The interaction took place between the participants (n = 30) and a virtual world integrated into their real environment. The participants were divided into two groups: Mixed Reality (MR) and Virtual Reality (VR). Emotions and reactions were recorded through video footage during the experiments. Expected actions were also tallied as part of the success criteria, and participants completed questionnaires.
 
 **Results** The video footage showed that the expected reactions were observable, but there was no significant difference between the two groups. However, a small difference was noted in the questionnaire responses, with a slight advantage for the MR group.
 

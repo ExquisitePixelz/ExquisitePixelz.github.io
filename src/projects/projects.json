@@ -1,4 +1,0 @@
-{
-  "layout": "project.njk",
-  "permalink": "/{{ page.fileSlug }}.html"
-}

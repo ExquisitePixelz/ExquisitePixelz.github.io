@@ -11,13 +11,19 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("css");
   eleventyConfig.addPassthroughCopy("CNAME");
 
-  // All projects, in the order given by `order:` in each file.
+  // All visible projects, in the order given by `order:` in each file.
   eleventyConfig.addCollection("projects", (api) =>
-    api.getFilteredByGlob("src/projects/*.md").sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999))
+    api
+      .getFilteredByGlob("src/projects/*.md")
+      .filter((p) => !p.data.hidden)
+      .sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999))
   );
 
   // "/theforagerstrail.html" -> "/theforagerstrail", "/index.html" -> "/"
-  eleventyConfig.addFilter("cleanUrl", (url) => url.replace(/index\.html$/, "").replace(/\.html$/, ""));
+  // (hidden pages have no URL, so `url` can be false)
+  eleventyConfig.addFilter("cleanUrl", (url) =>
+    typeof url === "string" ? url.replace(/index\.html$/, "").replace(/\.html$/, "") : ""
+  );
 
   eleventyConfig.addFilter("encodePath", encodePath);
 
