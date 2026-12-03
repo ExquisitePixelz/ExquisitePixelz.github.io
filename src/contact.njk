@@ -1,0 +1,53 @@
+---
+layout: base.njk
+title: Contact
+description: "Get in touch with Yannick Mul about commissions, services or networking."
+permalink: /contact.html
+---
+<div class="container-lg my-5">
+  <div class="text-center">
+    <h1 class="h2">Get in Touch</h1>
+    <p class="lead">Questions to ask? Fill out the form to contact me directly.</p>
+  </div>
+  <div class="row justify-content-center my-5">
+    <div class="col-lg-6">
+      <form action="https://formsubmit.co/483717fe92440299b19193458f10bed6" method="POST">
+        <!-- honeypot: bots fill this in, people never see it -->
+        <input type="text" name="_honey" style="display: none;" tabindex="-1" autocomplete="off">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="{{ site.url }}/success">
+
+        <label for="email" class="form-label">Email address:</label>
+        <div class="input-group mb-4">
+          <span class="input-group-text"><i class="bi bi-envelope-fill text-secondary"></i></span>
+          <input type="email" id="email" class="form-control" name="email" placeholder="e.g. mario@example.com" autocomplete="email" required>
+        </div>
+
+        <label for="name" class="form-label">Name:</label>
+        <div class="mb-4 input-group">
+          <span class="input-group-text"><i class="bi bi-person-fill text-secondary"></i></span>
+          <input type="text" id="name" name="name" class="form-control" placeholder="e.g. Mario" autocomplete="name" required>
+        </div>
+
+        <label for="subject" class="form-label">What is your question about?</label>
+        <div class="mb-4 input-group">
+          <span class="input-group-text"><i class="bi bi-chat-right-dots-fill text-secondary"></i></span>
+          <select class="form-select" name="reason" id="subject">
+            <option value="commissions" selected>Commissions</option>
+            <option value="services">Services</option>
+            <option value="networking">Networking</option>
+            <option value="other">Other query</option>
+          </select>
+        </div>
+
+        <div class="mb-4 mt-5 form-floating">
+          <textarea class="form-control" id="query" style="height: 140px" name="message" placeholder="Your query..." required></textarea>
+          <label for="query">Your query...</label>
+        </div>
+        <div class="mb-4 text-center">
+          <button type="submit" class="btn btn-secondary">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

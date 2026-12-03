@@ -1,0 +1,14 @@
+# installed packages (recreated by `npm install`)
+node_modules/
+
+# built site (recreated by `npm run build`, deployed by GitHub Actions)
+_site/
+
+# editor / OS files
+.vs/
+.vscode/
+Thumbs.db
+.DS_Store
+
+# backups
+*.zip

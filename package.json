@@ -1,14 +1,22 @@
 {
   "name": "portfoliowebsite",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Portfolio website of Yannick Mul (www.yannickmul.nl)",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "eleventy --serve",
+    "build": "eleventy",
+    "images": "node scripts/optimize-images.mjs",
+    "css": "sass sass/main.scss css/main.min.css --style=compressed --quiet-deps --silence-deprecation=import --silence-deprecation=global-builtin --silence-deprecation=color-functions --silence-deprecation=if-function"
   },
   "author": "",
   "license": "ISC",
   "dependencies": {
     "bootstrap": "^5.3.3"
-  }
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "sass": "^1.108.2",
+    "sharp": "^0.35.6"
+  },
+  "private": true
 }

@@ -1,0 +1,18 @@
+{
+  "name": "Yannick Mul",
+  "tagline": "Interaction Designer",
+  "url": "https://www.yannickmul.nl",
+  "description": "Portfolio of Yannick Mul, interaction designer working on VR, mixed reality and game design.",
+  "image": "/Assets/webp/Theforagerstrail_poster3.webp",
+  "nav": [
+    { "label": "PROJECTS", "url": "/" },
+    { "label": "SHOWREEL", "url": "/showreel" },
+    { "label": "ABOUT ME", "url": "/aboutme" },
+    { "label": "CONTACT", "url": "/contact" }
+  ],
+  "social": [
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/yannick-mul/", "icon": "/Assets/svg/linkedin.svg" },
+    { "label": "YouTube", "url": "https://www.youtube.com/@yannickmul", "icon": "/Assets/svg/youtube.svg" },
+    { "label": "X (Twitter)", "url": "https://twitter.com/Yannick_Mul", "icon": "/Assets/svg/twitter.svg" }
+  ]
+}

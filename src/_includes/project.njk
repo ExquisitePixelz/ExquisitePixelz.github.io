@@ -1,0 +1,56 @@
+---
+layout: base.njk
+---
+{#- Layout for every file in src/projects/. Order on the page:
+    title -> text -> buttons -> videos/embeds -> gallery -> feedback -#}
+{%- set cols = galleryCols or 4 %}
+<div class="container-lg py-3">
+  <h1 class="text-center fw-bold my-4">{{ title }}</h1>
+
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-10 col-lg-7 project-text">
+      {{ content | safe }}
+    </div>
+  </div>
+
+  {%- if links %}
+  <div class="text-center my-3">
+    {%- for l in links %}
+    <a href="{{ l.url }}" target="_blank" rel="noopener" class="btn btn-lg btn-brand m-2">{{ l.label }}</a>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+
+  {%- for e in embeds %}
+  <div class="row justify-content-center my-4">
+    <div class="col-12 col-lg-8">
+      <div class="ratio ratio-{{ e.ratio or '16x9' }}">
+        <iframe src="{{ e.src }}" title="{{ e.title or (title + ' video') }}" loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+  {%- endfor %}
+
+  {%- if gallery %}
+  <div class="row justify-content-center g-3 my-3">
+    {%- for item in gallery %}
+    {%- set src = item.src or item %}
+    <div class="col-12{% if cols <= 4 %} col-md-6{% endif %} col-lg-{{ cols }}">
+      {% img src, item.alt or (title + " - image " + loop.index), "rounded w-100" %}
+    </div>
+    {%- endfor %}
+  </div>
+  {%- endif %}
+
+  {%- if feedback %}
+  <div class="row justify-content-center my-4">
+    <figure class="col-12 col-md-10 col-lg-7 project-feedback">
+      <figcaption class="fw-bold mb-2">{{ feedback.heading }}</figcaption>
+      <blockquote class="mb-2">{{ feedback.text }}</blockquote>
+      {%- if feedback.by %}<p class="text-secondary mb-0">&mdash; {{ feedback.by }}</p>{% endif %}
+    </figure>
+  </div>
+  {%- endif %}
+</div>

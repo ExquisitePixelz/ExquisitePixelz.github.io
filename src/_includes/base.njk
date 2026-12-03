@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+{%- set pageTitle = (title + " | " + site.name) if title else (site.name + " - " + site.tagline) %}
+{%- set pageDescription = description or site.description %}
+{%- set pageImage = site.url + ((thumbnail or site.image) | encodePath) %}
+{%- set pageUrl = site.url + (page.url | cleanUrl) %}
+<html lang="{{ lang or 'en' }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ pageDescription }}">
+  <link rel="canonical" href="{{ pageUrl }}">
+
+  <!-- preview when the link is shared (LinkedIn, WhatsApp, ...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ pageDescription }}">
+  <meta property="og:image" content="{{ pageImage }}">
+  <meta property="og:url" content="{{ pageUrl }}">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link href="/css/main.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="icon" href="/Assets/ico/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/Assets/ico/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/Assets/ico/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/Assets/ico/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+</head>
+<body id="top">
+  <nav class="navbar navbar-expand-md navbar-light shadow-sm fw-bold sticky-top bg-white">
+    <div class="container-lg justify-content-between">
+      <a class="navbar-brand col-12 col-lg-3 col-md-5 p-3" href="/">
+        {% img "/Assets/webp/logo.webp", site.name + " - home", "", true %}
+      </a>
+      <button class="navbar-toggler col-12" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end" id="main-nav">
+        <ul class="navbar-nav flex-column text-end">
+          {%- for link in site.nav %}
+          <li class="nav-item">
+            <a class="nav-link" href="{{ link.url }}"{% if (page.url | cleanUrl) == link.url %} aria-current="page"{% endif %}>{{ link.label }}</a>
+          </li>
+          {%- endfor %}
+          <li class="nav-item">
+            {%- for s in site.social %}
+            <a href="{{ s.url }}" target="_blank" rel="noopener"><img src="{{ s.icon }}" class="p-1 social-icon" width="25" height="25" alt="{{ s.label }}"></a>
+            {%- endfor %}
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="body">
+    {{ content | safe }}
+  </main>
+
+  <footer class="container-fluid shadow-sm p-3 mt-4 mb-5 bg-body-tertiary text-center">
+    <a class="nav-link" href="#top">Back to top</a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
